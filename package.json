@@ -8,5 +8,26 @@
   },
   "dependencies": {
     "laravel-mix": "^6.0.49"
+  },
+  "changelogger": {
+    "versioning": "stellarwp",
+    "changesDir": "changelog",
+    "ordering": [
+      "type",
+      "content"
+    ],
+    "types": {
+      "feature": "Feature",
+      "enhancement": "Enhancement",
+      "tweak": "Tweak",
+      "fix": "Fix",
+      "security": "Security"
+    },
+    "files": [
+      {
+        "path": "readme.txt",
+        "strategy": "stellarwp-readme"
+      }
+    ]
   }
 }
