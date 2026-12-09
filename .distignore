@@ -6,6 +6,7 @@
 /.storybook
 
 /tests
+/changelog
 /node_modules
 /assets/src
 /vendor/bin
@@ -26,6 +27,7 @@ gulpfile.js
 .huskyrc.json
 .lintstagedrc.json
 .distignore
+.puprc
 .stylelintignore
 
 sample-data/wordpress.sql
