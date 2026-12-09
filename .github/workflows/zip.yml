@@ -143,7 +143,7 @@ jobs:
             # object is missing, so the outcome is the answer.
             -   name: Check whether the bucket already has the zip
                 id: s3_zip_exists
-                if: env.S3_CONFIGURED == 'true' && inputs.production == 'no' && steps.name.outputs.prerelease == 'dev'
+                if: env.S3_CONFIGURED == 'true' && inputs.production == 'no' && steps.name.outputs.prerelease == 'dev' && inputs.sequence == ''
                 continue-on-error: true
                 uses: the-events-calendar/action-s3-utility@2323d7371bb7c2675361dbaa2892127135c87cfb # main, 2025-11-11
                 env:
@@ -222,7 +222,7 @@ jobs:
             # the file's name, as the action documents.
             -   uses: actions/upload-artifact@v7
                 id: artifact
-                if: steps.zip.outcome == 'success'
+                if: ${{ !cancelled() && steps.zip.outcome == 'success' }}
                 with:
                   path: ${{ steps.zip.outputs.zip-path }}
                   archive: false
