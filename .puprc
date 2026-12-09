@@ -1,0 +1,37 @@
+{
+    "zip_name": "give-payumoney",
+    "build": [
+        "npm ci --prefer-offline --no-audit --no-fund",
+        "npm run build"
+    ],
+    "build_dev": [
+        "npm ci --prefer-offline --no-audit --no-fund",
+        "npm run dev"
+    ],
+    "zip_use_default_ignore": true,
+    "checks": {
+        "tbd": {
+            "dirs": [
+                "."
+            ],
+            "skip_directories": "bin|build|vendor|node_modules|.git|.github|changelog|languages",
+            "skip_files": ".min.css|.min.js|.map.js|.css|.png|.jpg|.jpeg|.svg|.gif|.ico|.md|.txt|.json"
+        }
+    },
+    "paths": {
+        "versions": [
+            {
+                "file": "give-paymoney.php",
+                "regex": "(define\\(\\s*'GIVE_PAYU_VERSION',\\s*')([^']+)"
+            },
+            {
+                "file": "give-paymoney.php",
+                "regex": "(Version: +)(.+)"
+            },
+            {
+                "file": "readme.txt",
+                "regex": "(Stable tag: )(.+)"
+            }
+        ]
+    }
+}
